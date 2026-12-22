@@ -1,0 +1,803 @@
+{
+  "id": "root",
+  "type": "row",
+  "options": {
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes.",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "4": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 4,
+            "divider": null
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 4,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "padding": 0
+          }
+        },
+        "8": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 8,
+            "divider": null
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 8,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "padding": 0
+          }
+        },
+        "12": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 12,
+            "divider": null
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 12,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "padding": 0
+          }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "ship",
+      "choices": [
+        {
+          "label": "Star Wars silhouettes",
+          "value": "ship"
+        },
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    },
+    "flight_effects": {
+      "kind": "switch",
+      "label": "Flight effects",
+      "description": "Launch an X-wing on new tabs and bring a TIE fighter toward you on pane splits.",
+      "default": true
+    },
+    "flight_view": {
+      "kind": "choice",
+      "label": "Sidebar flight deck",
+      "default": "wide",
+      "choices": [
+        {
+          "value": "wide",
+          "label": "Large"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "set": {
+        "compact": {
+          "targeting-display": {
+            "size": {
+              "px": 54
+            }
+          }
+        },
+        "hidden": {
+          "targeting-display": {
+            "hidden": true
+          }
+        },
+        "wide": {
+          "targeting-display": {
+            "size": {
+              "px": 216
+            }
+          }
+        }
+      }
+    }
+  },
+  "preview": "layouts/trench-run.png",
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "background": "chrome",
+  "terminal_padding": [
+    6,
+    18
+  ],
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "resizable": false,
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "size": {
+            "px": 46
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "top"
+            }
+          }
+        },
+        {
+          "id": "targeting-display",
+          "type": "column",
+          "size": {
+            "px": 216
+          },
+          "resizable": false,
+          "padding": [
+            1,
+            2
+          ],
+          "radius": 4,
+          "border": {
+            "width": 1,
+            "color": "#556660"
+          },
+          "background": {
+            "gradient": [
+              "#141D1E",
+              "#11161B"
+            ],
+            "angle": 160
+          },
+          "children": [
+            {
+              "id": "targeting-display-rail",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "resizable": false,
+              "padding": [
+                2,
+                3
+              ],
+              "gap": 2,
+              "background": "#202930",
+              "children": [
+                {
+                  "id": "targeting-display-rail-pin",
+                  "type": "row",
+                  "size": {
+                    "px": 3
+                  },
+                  "background": "#657078",
+                  "children": []
+                },
+                {
+                  "id": "targeting-display-rail-groove",
+                  "type": "row",
+                  "size": {
+                    "weight": 1
+                  },
+                  "background": "#303B43",
+                  "children": []
+                },
+                {
+                  "id": "targeting-display-rail-key-1",
+                  "type": "row",
+                  "size": {
+                    "px": 13
+                  },
+                  "background": "#9ACFB3",
+                  "children": []
+                },
+                {
+                  "id": "targeting-display-rail-key-2",
+                  "type": "row",
+                  "size": {
+                    "px": 4
+                  },
+                  "background": "#536269",
+                  "children": []
+                },
+                {
+                  "id": "targeting-display-rail-key-3",
+                  "type": "row",
+                  "size": {
+                    "px": 4
+                  },
+                  "background": "#536269",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "targeting-display-body",
+              "type": "block",
+              "content": {
+                "mod": "trench-flight"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "divider": {
+            "width": 3,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "column",
+              "size": {
+                "weight": 1
+              },
+              "min": 90,
+              "resizable": false,
+              "padding": [
+                1,
+                1
+              ],
+              "radius": 0,
+              "border": {
+                "width": 2,
+                "color": "#586A75"
+              },
+              "background": "#171D21",
+              "children": [
+                {
+                  "id": "spaces-rail",
+                  "type": "row",
+                  "size": {
+                    "px": 8
+                  },
+                  "resizable": false,
+                  "padding": [
+                    1,
+                    2
+                  ],
+                  "gap": 2,
+                  "background": "#0B1013",
+                  "children": [
+                    {
+                      "id": "spaces-rail-pin",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#657078",
+                      "children": []
+                    },
+                    {
+                      "id": "spaces-rail-groove",
+                      "type": "row",
+                      "size": {
+                        "weight": 1
+                      },
+                      "background": "#303B43",
+                      "children": [
+                        {
+                          "id": "spaces-grille-0",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        },
+                        {
+                          "id": "spaces-grille-1",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        },
+                        {
+                          "id": "spaces-grille-2",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        }
+                      ],
+                      "padding": [
+                        1,
+                        1
+                      ],
+                      "gap": 2,
+                      "resizable": false
+                    },
+                    {
+                      "id": "spaces-rail-key-1",
+                      "type": "row",
+                      "size": {
+                        "px": 8
+                      },
+                      "background": "#A9E8FD",
+                      "children": []
+                    },
+                    {
+                      "id": "spaces-rail-key-2",
+                      "type": "row",
+                      "size": {
+                        "px": 8
+                      },
+                      "background": "#537E93",
+                      "children": []
+                    },
+                    {
+                      "id": "spaces-rail-key-3",
+                      "type": "row",
+                      "size": {
+                        "px": 8
+                      },
+                      "background": "#E5EDDF",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "spaces-body",
+                  "type": "block",
+                  "content": {
+                    "mod": "trench-spaces",
+                    "props": {
+                      "part": "spaces"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "agents",
+              "type": "column",
+              "size": {
+                "weight": 1
+              },
+              "min": 90,
+              "resizable": false,
+              "padding": [
+                1,
+                1
+              ],
+              "radius": 0,
+              "border": {
+                "width": 2,
+                "color": "#70625B"
+              },
+              "background": "#171D21",
+              "children": [
+                {
+                  "id": "agents-rail",
+                  "type": "row",
+                  "size": {
+                    "px": 8
+                  },
+                  "resizable": false,
+                  "padding": [
+                    1,
+                    2
+                  ],
+                  "gap": 2,
+                  "background": "#0B1013",
+                  "children": [
+                    {
+                      "id": "agents-rail-pin",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#657078",
+                      "children": []
+                    },
+                    {
+                      "id": "agents-rail-groove",
+                      "type": "row",
+                      "size": {
+                        "weight": 1
+                      },
+                      "background": "#303B43",
+                      "children": [
+                        {
+                          "id": "agents-grille-0",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        },
+                        {
+                          "id": "agents-grille-1",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        },
+                        {
+                          "id": "agents-grille-2",
+                          "type": "row",
+                          "size": {
+                            "weight": 1
+                          },
+                          "background": "#485259",
+                          "children": []
+                        }
+                      ],
+                      "padding": [
+                        1,
+                        1
+                      ],
+                      "gap": 2,
+                      "resizable": false
+                    },
+                    {
+                      "id": "agents-rail-key-1",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#FFAC72",
+                      "children": []
+                    },
+                    {
+                      "id": "agents-rail-key-2",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#7A5240",
+                      "children": []
+                    },
+                    {
+                      "id": "agents-rail-key-3",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#CC624D",
+                      "children": []
+                    },
+                    {
+                      "id": "agents-rail-key-4",
+                      "type": "row",
+                      "size": {
+                        "px": 3
+                      },
+                      "background": "#60473D",
+                      "children": []
+                    },
+                    {
+                      "id": "agents-rail-key-5",
+                      "type": "row",
+                      "size": {
+                        "px": 9
+                      },
+                      "background": "#E6CDB3",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "agents-body",
+                  "type": "block",
+                  "content": {
+                    "mod": "trench-agents",
+                    "props": {
+                      "part": "agents"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "size": {
+            "px": 32
+          },
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "foot"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "window_drag": true,
+          "content": {
+            "mod": "trench-tabs"
+          },
+          "size": {
+            "px": 46
+          }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "resizable": false,
+          "children": [
+            {
+              "id": "sheet-left-margin",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "hidden": true,
+              "children": []
+            },
+            {
+              "id": "sheet",
+              "type": "row",
+              "background": {
+                "image": "backgrounds/death-star-pinpoints.png",
+                "fit": "cover"
+              },
+              "corners": {
+                "radii": [
+                  11,
+                  11,
+                  11,
+                  11
+                ],
+                "outside": "chrome"
+              },
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "background": "#1013184D",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 1,
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "focus_lone": true,
+                      "veil": 0.1,
+                      "lone": true,
+                      "header": {
+                        "content": {
+                          "mod": "sheet-pane"
+                        },
+                        "program_background": true,
+                        "height": 32
+                      },
+                      "background": "#10131800"
+                    }
+                  }
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "hidden": true,
+                  "size": {
+                    "px": 368
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "active": "files",
+                      "children": [
+                        {
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "files",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "changes",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "padding": [
+                    1,
+                    0
+                  ]
+                }
+              ],
+              "divider": {
+                "width": 1,
+                "color": "border"
+              }
+            },
+            {
+              "id": "sheet-right-margin",
+              "type": "row",
+              "size": {
+                "px": 8
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "work-bottom",
+          "type": "row",
+          "size": {
+            "px": 8
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "title": "Trench Run",
+  "theme": "trench-run",
+  "terminal_opacity": 0.1
+}

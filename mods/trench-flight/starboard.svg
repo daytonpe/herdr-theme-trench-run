@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="46" viewBox="0 0 60 46">
+<g transform="translate(60 0) scale(-1 1)">
+  <!-- Armored tower sunk into the wall cap, with a revolving box casemate. -->
+  <path fill="#1b232a" d="m1 40 19-4 18 3 4 4-20 3L1 44z"/>
+  <path fill="#394249" d="m5 40 4-21 16-3-3 27z"/>
+  <path fill="#293139" d="m22 43 3-27 9 3 3 20z"/>
+  <path fill="#20282e" d="m8 31 15 2v1L8 32zm18-8 6-1 1 9-7 2z"/>
+  <path fill="#435058" d="m6 38 16 3v1L6 40zm5-14 2 1-2 12-2-1z"/>
+  <path fill="#20272d" d="m8 17 13-3 13 3v4l-12 3-14-3z"/>
+  <path fill="#485159" d="m5 7 16-4 14 3-14 5z"/>
+  <path fill="#384149" d="m5 7 16 4v10L6 17z"/>
+  <path fill="#252e35" d="m21 11 14-5v10l-14 5z"/>
+  <path fill="#1c242b" d="m8 10 9 2v2l-9-2zm0 4 9 2v1l-9-2z"/>
+  <!-- Separate recoil sleeves and long parallel barrels. -->
+  <g transform="rotate(-8 26 11)">
+  <path fill="#58636b" d="m30 6 12-1v3L30 9z"/>
+  <path fill="#424d55" d="M42 5h14v2H42z"/>
+  <path fill="#536069" d="M25 10h15v4H25z"/>
+  <path fill="#303a43" d="M25 13h15v2H25z"/>
+  <path fill="#69737a" d="M40 10h18v2H40z"/>
+  <path fill="#404a51" d="M55 9h4v4h-4z"/>
+  </g>
+</g>
+</svg>

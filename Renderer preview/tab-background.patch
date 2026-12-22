@@ -1,0 +1,33 @@
+--- a/src/window.rs
++++ b/src/window.rs
+@@ -4855,18 +4855,28 @@
+             Kind::Stack { header, .. } => {
+                 el = el.flex_col();
++                // A decorative mod can share the tab's bounds without taking terminal rows.
++                let underlay = header.as_ref().is_some_and(|h| {
++                    h.position.as_deref() == Some("background") && matches!(&h.content, HeaderContent::Mod { .. })
++                });
+                 let head = header.as_ref().map(|h| {
+                     let height = pane_size::header_height(h);
+                     let head: AnyElement = match &h.content {
+                         HeaderContent::Mod { .. } => self.render_slot(&format!("{}#header", n.id), cx),
+                         HeaderContent::Builtin(_) => self.builtin_tabs(n, cx),
+                     };
+-                    (h.bottom(), div().flex_none().h(settings::z(height)).w_full().flex().child(head))
++                    let slot = if underlay {
++                        div().absolute().inset_0().size_full()
++                    } else {
++                        div().flex_none().h(settings::z(height)).w_full()
++                    };
++                    (h.bottom(), slot.flex().child(head))
+                 });
+                 let body = match n.active_child() {
+                     Some(child) => self.render_node(child, focused, frame, scope, rendered_dividers, cx),
+                     None => div().into_any_element(),
+                 };
+-                let body = div().flex_1().min_h_0().flex().child(body);
++                // Keep pointer input on the foreground, including spaces between panes.
++                let body = div().flex_1().min_h_0().flex().when(underlay, |d| d.occlude()).child(body);
+                 match head {
+                     Some((true, head)) => el.child(body).child(head),
+                     Some((false, head)) => el.child(head).child(body),
